@@ -1,6 +1,6 @@
-# Canonical Studio kernel — initial implementation
+# Canonical Studio kernel
 
-> **Agent intake/report routing:** Before evaluating a repository or interpreting an external checkpoint update, read [the universal agent intake contract](../docs/AGENT_INTAKE.md) and [the agent entrypoint](../AGENTS.md). The kernel does not choose a report type from a repository URL; default to a universal project assessment unless another deliverable is explicitly requested. No linked-product registration is implied.
+> **Agent routing:** Read [the intake contract](../docs/AGENT_INTAKE.md) and [AGENTS.md](../AGENTS.md). Normal build/fix/maintenance requests default to MODEL_ASSISTED_ENGINEERING; comprehensive assessment requires an explicit request. The kernel does not choose a report type from a repository URL. No linked-product registration is implied.
 
 This module targets the existing `architecture/UNIVERSAL-ARCH-001/contracts.schema.json` directly. No new record dialect is introduced. The old `studio_contracts/` prototype remains a historical experiment; new kernel work belongs here. The architecture remains a candidate, and broader acceptance gates remain pending.
 
@@ -22,7 +22,7 @@ The kernel records and evaluates declarations and evidence. It does **not** exec
 
 ## Use
 
-Python 3.10+ with the pinned packages in `requirements.txt`. Run from repository root:
+Python 3.10+ with the pinned packages in [requirements.txt](requirements.txt). The current local checkpoint uses Python 3.12.14. Follow [virtual-environment setup](../docs/GETTING_STARTED.md#optional-python-kernel), then run from the repository root:
 
 ```text
 python -m unittest studio_kernel.test_kernel -v
@@ -30,6 +30,8 @@ python -m studio_kernel validate records.json --project my-project --candidate c
 python -m studio_kernel record records.json --project my-project --store path/to/history.sqlite --expected 0 --candidate candidate.json --actor operator --reason "Initial reviewed import"
 python -m studio_kernel status --project my-project --store path/to/history.sqlite
 ```
+
+These are command shapes: supply your own `records.json`, `candidate.json` and evidence directory for validation/history operations. For a committed runnable synthetic input, use [the planning example](../docs/GETTING_STARTED.md#create-a-synthetic-plan). The complete 124-test kernel/contract command and current results are in [current status](../docs/CURRENT_STATUS.md#verification-checkpoint).
 
 `records.json` is a list of canonical schema entities. `candidate.json` contains `identity` and `sha256`. Candidate identity is supplied by the operator; the kernel does not hash a whole checkout to establish it. `record` means persistence, not verification acceptance. It intentionally preserves incomplete and failed observations, subject to structural/reference/history integrity. Run `validate` or inspect the separate validation result from `status` for readiness limitations. CLI validation never accepts self-asserted external receipts, so live release approval cannot be manufactured through this interface.
 
@@ -47,7 +49,7 @@ The process-interruption test exits a subprocess after writes but before commit,
 
 ## Remaining boundaries
 
-- No automatic selector, risk-tier calculation or conditional planning policy is implemented. Registry matches do not establish a recommendation's correctness. Project-policy/synthesis choices are declarations, not independently approved policy.
+- No automatic applicability selector or autonomous risk inference is implemented. The planner derives a provisional tier from supplied risk declarations and checks reviewed choices; registry matches do not establish recommendation correctness. Project-policy/synthesis choices remain supplied declarations, not independently approved policy.
 - Artifact verification confines resolved paths to an evidence root, but does not provide race-free filesystem isolation or execution authorization. Task path checks are lexical; the trusted host must enforce actual paths, symlinks, operations, budgets and permitted scope at runtime.
 - Authority callbacks must verify grantor, principal, action, scope, candidate, expiry and current host revocation state. Run callbacks must verify actual execution, complete required checks, independently defined oracles and producer/environment identity. Release callbacks must verify the complete required gate set, current owner approval and real support/recovery evidence. These integrations are not built yet.
 - No dedicated finding/exception/incident entity exists in the canonical candidate schema. The earlier prototype's versions are not quietly accepted. Approval exceptions and incidents need explicitly versioned design work.
@@ -60,4 +62,4 @@ This checkpoint implements part of the canonical semantic/state kernel. It does 
 
 ## Current operator guides and experimental usage
 
-For current high-level status and honest release boundaries see [Studio current status](../docs/CURRENT_STATUS.md) and [Getting Started](../docs/GETTING_STARTED.md). The [Agent B ScanPlan greenfield experiment](../experiments/agent_b_scanplan/README.md) tests the documented intake/specification/change/testing workflow with a standalone offline Python CLI; **the kernel has not planned, executed or accepted this experiment**. Keep its local test results separate from the kernel's signed-evidence and host-execution gates. For current state and next gates, use [Studio current status](../docs/CURRENT_STATUS.md); [the older handoff](../docs/HANDOFF.md) is historical and superseded.
+For current status and release boundaries see [Studio current status](../docs/CURRENT_STATUS.md) and [Getting Started](../docs/GETTING_STARTED.md). The preserved [Agent B ScanPlan experiment](../experiments/agent_b_scanplan/README.md) exercises the documented intake/specification/change/testing workflow with an offline Python CLI; **the kernel has not planned, executed or accepted this experiment**. Keep its local results separate from signed-evidence and host-execution gates. [The older handoff](../docs/HANDOFF.md) remains historical. Engine feature expansion is paused; this guide describes existing behavior.

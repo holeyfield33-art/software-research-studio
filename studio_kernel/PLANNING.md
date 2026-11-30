@@ -1,5 +1,7 @@
 # Connected reviewed-planning slice
 
+[Kernel guide](README.md) · [Environment setup](../docs/GETTING_STARTED.md#optional-python-kernel) · [Current status](../docs/CURRENT_STATUS.md) · [Signed evidence](EVIDENCE.md)
+
 The kernel now connects supplied intent and facts to a risk record, reviewed research choices, requirements and dependency-ordered task proposals. It consumes canonical input records and produces canonical output records. The intake JSON object is a transport format, not a replacement for the canonical record schema.
 
 ## Run
@@ -44,4 +46,4 @@ Five committed synthetic inputs cover CLI, library, API, web and pipeline **plan
 
 Regenerate the examples/schema with `python -m studio_kernel.build_planning_examples`. This development helper reuses explicit synthetic test builders; runtime planning never imports tests. Run `python -m unittest studio_kernel.test_planning -v`.
 
-Remaining work includes real intake inspection, source-scope and applicability evaluation, calibrated domain policies, independently verified reviews, authenticated grant/evidence import, actual prerequisite acceptance scheduling, explicit revision/replanning and the complete release/maintenance loop. The legacy selector's generalization NO-GO and the product integration NO-GO remain unchanged.
+Authenticated receipt verification and evidence import are implemented separately in [EVIDENCE.md](EVIDENCE.md). Remaining gaps include real intake inspection, source-scope/applicability evaluation, calibrated domain policies, a trusted enforcing/signing host, actual prerequisite acceptance scheduling, explicit revision/replanning and the complete release/maintenance loop. This is a limitation inventory, not authorization to expand the engine. The legacy selector's generalization NO-GO and product integration NO-GO remain unchanged.

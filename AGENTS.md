@@ -36,14 +36,13 @@ For repository upkeep, dependency changes, releases, incident response and healt
 
 Follow the intake, output template and stop conditions in [docs/AGENT_INTAKE.md](docs/AGENT_INTAKE.md). The current kernel can validate, plan, persist, import signed evidence and propose gates; it cannot execute project commands or enforce host capabilities.
 
-Local smoke check (from this repository root, with Python and the pinned kernel dependencies installed):
+Local smoke check (from this repository root, after [virtual-environment setup](docs/GETTING_STARTED.md#optional-python-kernel)):
 
 ```bash
-python -m pip install -r studio_kernel/requirements.txt
 python -m unittest studio_kernel.test_receipts studio_kernel.test_planning studio_kernel.test_kernel studio_contracts.test_validate
 ```
 
-A green suite does not establish real-project execution or production readiness.
+A green suite does not establish real-project execution or production readiness. [Current status](docs/CURRENT_STATUS.md#verification-checkpoint) records exact local/hosted outcomes and archive-verification commands; do not copy them into a second status authority.
 
 
 ## Current entrypoints and greenfield experiments

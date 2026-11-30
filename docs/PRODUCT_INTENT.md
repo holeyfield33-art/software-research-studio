@@ -2,6 +2,8 @@
 
 **Authoritative operating interpretation, 2026-11-01.** This document is a product/design correction, not a new frozen research checkpoint, a selector promotion or a runtime implementation.
 
+For present implementation, verification and blockers, use [current status](CURRENT_STATUS.md). For use, see [getting started](GETTING_STARTED.md); for repository upkeep, see [maintenance and GitHub details](REPOSITORY_KNOWLEDGE_LAYOUT.md#github-specific-maintenance-details). This stable product interpretation is separate from the current-state record.
+
 ## What Studio is
 
 Software Research Studio is a **contextual engineering knowledge and judgment toolkit for frontier coding models**, particularly when users are vibecoding and do not know which technical questions to ask.

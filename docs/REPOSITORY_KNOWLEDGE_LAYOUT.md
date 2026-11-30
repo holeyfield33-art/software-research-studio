@@ -1,10 +1,10 @@
 # Studio repository knowledge layout — adaptive documentation contract
 
-**Status:** Proposed lightweight documentation convention, 2026-11-01. This is **not** a software feature, mandated directory migration, new Studio engine schema, or product integration. It uses the existing Studio research and engine; it organizes the knowledge that frontier coding agents read and update in an ordinary repository.
+**Status:** Task-adaptive documentation guidance; originally proposed 2026-11-01, with GitHub maintenance details integrated 2026-11-29. This is **not** a software feature, mandated directory migration, new Studio engine schema, or product integration. It organizes the knowledge agents read and update in an ordinary repository. [Current status](CURRENT_STATUS.md) owns implementation and verification facts; [the changelog](../CHANGELOG.md) records guidance changes.
 
 ## Why this exists
 
-A vibecoder can ask "build this", "fix this" or "make it usable" without specifying architecture, tests, UX, security, release, or maintenance. Studio's proven value in the current experiments is giving a frontier coding model enough engineering context to notice those dimensions and make better decisions. The repository should preserve that context for the next model **without making it read 20 old reports to identify the current truth**.
+A vibecoder can ask "build this", "fix this" or "make it usable" without specifying architecture, tests, UX, security, release, or maintenance. Studio aims to give a frontier coding model enough engineering context to notice those dimensions and make better decisions; the existing qualitative examples do not establish a measured comparative benefit. The repository should preserve context for the next model **without making it read 20 old reports to identify the current truth**.
 
 There are four separate kinds of information: (1) what the product is, (2) how it must be engineered, (3) what is true **now**, and (4) what evidence led here. Do not mix those layers or copy status into every file.
 

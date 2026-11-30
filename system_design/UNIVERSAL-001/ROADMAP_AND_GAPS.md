@@ -1,5 +1,7 @@
 # Build sequence, research limits and acceptance
 
+**Historical design roadmap.** Milestones and “next” actions below describe this design checkpoint, not current implementation priorities. The [partial kernel](../../studio_kernel/IMPLEMENTATION_STATUS.md) now implements some later slices; [current status](../../docs/CURRENT_STATUS.md) owns remaining limits and the pause on engine expansion. No milestone is promoted by this navigation update.
+
 ## What is established
 
 The archival baseline is intact: 715 records across ten collections, including 601 relationships and ten software types. It supports a common lifecycle and conditional practices. The independent reports add proposals and critiques concerning UX artifacts, implementation contracts and evidence integrity. These are inputs to synthesis, not interchangeable proofs.
