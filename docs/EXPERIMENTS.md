@@ -1,5 +1,7 @@
 # Studio dogfooding and experiments
 
+This guide indexes preserved experiments and their evidence limits. [Current status](CURRENT_STATUS.md) owns current verification and priorities; [getting started](GETTING_STARTED.md#optional-preserved-sample) provides the runnable historical sample. Historical test counts below retain their original scope and are not the current test counts of independently maintained projects.
+
 Experiments test whether **the same capable coding model is a more context-aware, surgical engineer with Studio than without it**. Score the model's working result, newly discovered *relevant* requirements, regressions, scope control and effort—not the amount of lifecycle documentation. Capture sufficient evidence to reproduce outcomes, but do not mandate a full lifecycle artifact package for every small task. See [product intent](PRODUCT_INTENT.md).
 
 ## Existing-repository pilot: STUDIO-PILOT-001

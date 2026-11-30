@@ -94,15 +94,14 @@ For other modes keep the same header but center the document on the asked-for de
 
 ## 6. Standard commands (Studio itself)
 
-From the Studio root, with Python 3.10+ and a working package installer:
+From the Studio root, after [virtual-environment setup](GETTING_STARTED.md#optional-python-kernel) with the pinned dependencies. Python 3.12 is the current verified local environment:
 
 ```bash
-python -m pip install -r studio_kernel/requirements.txt
 python -m unittest studio_kernel.test_receipts studio_kernel.test_planning studio_kernel.test_kernel studio_contracts.test_validate
-python -m studio_kernel plan studio_kernel/planning_examples/cli.intake.json --output /tmp/studio-cli-intake-example
+python -m studio_kernel plan studio_kernel/planning_examples/cli.intake.json --output ../studio-cli-intake-example
 ```
 
-The final command is a **synthetic CLI planning example**, not a real evaluation of the subject repository. Its output path must not already exist. Refer to `studio_kernel/README.md`, `PLANNING.md`, and `EVIDENCE.md` for exact validation/import/acceptance options and their exit-code meanings. Test the target with its **own** reviewed commands and environment; never substitute Studio's synthetic tests for target evidence.
+The final command is a **synthetic CLI planning example**, not a real evaluation of the subject repository. Its output path must not already exist. Refer to the [kernel guide](../studio_kernel/README.md), [planning](../studio_kernel/PLANNING.md) and [signed evidence](../studio_kernel/EVIDENCE.md) for validation/import/acceptance options and exit codes. See [current status](CURRENT_STATUS.md#verification-checkpoint) for local and hosted results. Test the target with its **own** reviewed commands and environment; never substitute Studio's synthetic tests for target evidence.
 
 ## 7. Checkpoint submissions from other agents
 
@@ -117,4 +116,4 @@ Studio may **evaluate** any consenting project. It must **not** create persisten
 
 ## 9. Greenfield experiment reference — test the model's engineering judgment, not documentation volume
 
-[Agent B ScanPlan v0.1](../experiments/agent_b_scanplan/README.md) demonstrates *writing* an intake, UX/CLI interaction, requirement-to-task specification, positive/negative test cases, evidence log and explicit HOLD. This new offline utility is not a linked product and is not a vulnerability scanner. Its local 19-test result is an observed **project** check; it does not establish that Studio's canonical planner, host executor or task-bound independent receipt verification ran. A correct agent must preserve that boundary in any report, even when the newly built code works.
+[The preserved Agent B ScanPlan sample](../experiments/agent_b_scanplan/README.md) demonstrates *writing* an intake, UX/CLI interaction, requirement-to-task specification, positive/negative cases, evidence log and explicit HOLD. This offline utility is not a linked product or vulnerability scanner. Its initial 19-test and follow-up 23-test checkpoints are **project** checks; they do not establish canonical planning, host execution or task-bound receipt acceptance. Ongoing application development belongs to ScanPlan's independent repository; preserve this sample and its historical evidence.

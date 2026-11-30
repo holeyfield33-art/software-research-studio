@@ -1,5 +1,7 @@
 # Signed evidence import and task acceptance
 
+[Kernel guide](README.md) · [Environment setup](../docs/GETTING_STARTED.md#optional-python-kernel) · [Current status](../docs/CURRENT_STATUS.md) · [Planning](PLANNING.md)
+
 This continuation connects external execution attestations to the canonical kernel. It adds Ed25519 receipt verification, verified run import, retained proof bundles and task-bound acceptance proposals. No project command or deployment is executed by these commands.
 
 ## Trust boundary
@@ -13,6 +15,8 @@ A signature authenticates an authorized source's attestation; it does not prove 
 The attested record determines the statement: an Authority receipt authenticates the grantor's exact scoped grant; an EvidenceRun receipt attests actual execution, bound packet/oracles, environment, outputs and observed result; an accepted DesignDecision review receipt authenticates that exact review; a ReleaseDecision receipt attests owner approval, required gate completeness and actual support/recovery evidence. No receipt changes the underlying canonical record schema.
 
 ## Commands
+
+Run from the repository root after installing the pinned dependencies. These are command shapes requiring your own reviewed records, trust configuration, receipt files and evidence; they are not a copy-and-run real project acceptance example.
 
 ```text
 python -m studio_kernel validate records.json --project example --candidate candidate.json --artifacts evidence-root --trust-config trusted-public-keys.json --receipts host-receipts.json

@@ -1,33 +1,46 @@
-# Studio current status and next gates
+# Studio current status
 
-**Date:** 2026-11-01. **Current phase:** research baseline and partial kernel exist; **Studio's effect on frontier-model engineering quality has not yet been measured**. Lifecycle artifacts are supporting tools, not the objective. See [product intent](PRODUCT_INTENT.md).
+**Updated:** 2026-11-29. This is the single mutable current-state authority. [Getting started](GETTING_STARTED.md) describes use; [the changelog](../CHANGELOG.md) records development history. Product scope remains defined by [product intent](PRODUCT_INTENT.md).
 
-| Concern | Status | Evidence boundary |
+Studio provides engineering guidance and an optional partial kernel. Engine feature expansion remains paused. Its effect on frontier-model engineering quality and productivity has not been measured in a controlled comparison.
+
+## Implementation and research
+
+| Area | Current state | Evidence boundary |
 |---|---|---|
-| 003/003R frozen knowledge | GO for documented archive/curated checks | 715 records, 601 relationships; [003 resubmission receipt](../checkpoint_intake/2026-11-01/STUDIO_003_REVERIFICATION.md) |
-| 003R automatic novel-input selection | **NO-GO** | Known rationale, authority contradiction, malformed-input and side-effect selection failures |
-| Universal architecture | CANDIDATE | [Design checkpoint](../architecture/UNIVERSAL-ARCH-001/README.md) |
-| Canonical kernel, reviewed planning, signed evidence and SQLite history | Partial implementation with local tests | [Kernel contract and limitations](../studio_kernel/README.md); no enforcing host |
-| Brownfield evidence pilot | Started / HOLD | [STUDIO-PILOT-001](../pilots/STUDIO-PILOT-001/README.md); report-mode and evidence controls only |
-| Greenfield baseline | Archived original Studio pilot: 19 initial + 23 follow-up local tests; canonical integration remains HOLD | [historical Studio copy](../experiments/agent_b_scanplan/README.md); ongoing project development in [independent ScanPlan repository](https://github.com/holeyfield33-art/ScanPlan) |
-| General product integration and release | **NO-GO** | No independent complete lifecycle trial, approved selector, or production authorization |
+| Frozen 003/003R research | Archive integrity verified | 715 records, including 601 relationships; [003 re-verification receipt](../checkpoint_intake/2026-11-01/STUDIO_003_REVERIFICATION.md) remains a scoped historical result |
+| 003R novel-input selector | **NO-GO** | Known rationale, contradiction, malformed-input and side-effect selection failures are not cleared by archive checks |
+| Agent guidance | Available for build, evaluation and maintenance | MODEL_ASSISTED_ENGINEERING is the default for normal coding; comprehensive assessment is explicit |
+| GitHub maintenance guidance | Integrated in [PR #14](https://github.com/holeyfield33-art/software-research-studio/pull/14) | [Existing guide](REPOSITORY_KNOWLEDGE_LAYOUT.md#github-specific-maintenance-details), not a daemon, runtime feature or proof that a repository has enabled every control |
+| Canonical kernel | Partial implementation | Validation, reviewed planning, SQLite history, signed evidence import and acceptance proposals are implemented; [kernel limits](../studio_kernel/IMPLEMENTATION_STATUS.md) remain |
+| Universal architecture | Design candidate | [UNIVERSAL-ARCH-001](../architecture/UNIVERSAL-ARCH-001/README.md); older UNIVERSAL-001 milestones are historical design sequencing |
+| Trusted execution host and full lifecycle acceptance | Missing / NOT_RUN | No enforcing host integration or independent complete end-to-end trial |
+| Brownfield pilot | Started / HOLD | [STUDIO-PILOT-001](../pilots/STUDIO-PILOT-001/README.md) demonstrated scoped evidence controls |
+| Greenfield sample | Historical, with 23 local tests | [Studio copy](../experiments/agent_b_scanplan/README.md) preserves the 19-test initial and 23-test follow-up checkpoints; canonical acceptance remains HOLD |
+| Product integration and production qualification | **NO-GO** | No independent qualification, complete lifecycle acceptance or production authorization established |
 
-## OWASP testing-process review — documentation alignment, not certification
+ScanPlan's ongoing application development and current test count belong to its independent repository. The retained Studio sample is not a second active application source. MOTHERSHIP and D-004 remain separate evidence domains.
 
-The supplied OWASP Web Security Testing Framework outlines checks before development, during design, development, deployment and maintenance/operations. [The repository knowledge layout](REPOSITORY_KNOWLEDGE_LAYOUT.md) now has an explicit five-phase crosswalk and repository-maintenance section with triggers, ownership, health reviews, security/configuration checks and post-change verification. This fills an **agent-facing guidance gap**, not the current Studio kernel's trusted-host/selection limitations or proof of operational implementation. Studio engine/feature expansion remains paused.
+## Verification checkpoint
 
-## What not to infer
+Source baseline: `0a3a6a3b9056fef43da2b7b33c6b6d382bfcaa44` (main after maintenance-guidance merge). Documentation refreshes do not change executable code, dependencies, workflows or frozen evidence. Local checks below ran on **Linux, Python 3.12.14**, on 2026-11-29; the suites and command walkthroughs also passed in a fresh virtual environment with the pinned requirements.
 
-An agent's report is not a verified code change. A plan's COMPLETE status is not execution authorization; a signature without a truthful trusted host is not complete evidence. A GitHub Actions workflow that never runs steps is NOT_RUN, not a passing or failing application suite. The example scanner does not scan real targets. No performance multiplier or commercial value claim has been measured.
+| Check | Command from repository root unless stated | Observed result |
+|---|---|---|
+| Fresh environment | `python -m pip install -r studio_kernel/requirements.txt` inside a new virtual environment | **PASS**: jsonschema 4.26.0, rfc3339-validator 0.1.4, cryptography 50.0.1 |
+| Kernel, planning, receipts and prototype | `python -m unittest studio_kernel.test_receipts studio_kernel.test_planning studio_kernel.test_kernel studio_contracts.test_validate` | **124/124 PASS** |
+| Preserved ScanPlan sample | From `experiments/agent_b_scanplan`: `python -m unittest discover -s tests -v` | **23/23 PASS** |
+| Recovered-freeze integrity | `python checkpoint_intake/2026-10-31/VERIFY_RECOVERED_FREEZE.py` | **PASS**: 175 inventory files, 177 extracted files byte-identical, 151 003R hashes, 8 nested ZIP CRC checks |
+| Exact research mapping | `python system_design/UNIVERSAL-001/build_research_mapping.py --check` | **PASS**: frozen IDs, sources, relationship metadata and partition digests |
+| User command walkthroughs | Kernel help, synthetic CLI plan and preserved ScanPlan demo from [getting started](GETTING_STARTED.md) | **PASS**: plan COMPLETE, authority UNKNOWN, release HOLD; sample proposal generated |
+| Hosted baseline CI | [Main run 46357627173](https://github.com/holeyfield33-art/software-research-studio/actions/runs/46357627173), Linux/Windows jobs | GitHub conclusion failure; job metadata contains no executed steps. Application checks **NOT_RUN**; platform cause unconfirmed |
 
-## Smallest next milestones
+The local total is **147 tests**, not 147 project acceptance gates. Windows execution was not established by this Linux checkpoint. Hosted CI remains separate from local evidence; a job without executed steps is neither a passing suite nor proof of a failed application assertion.
 
-1. **Pause Studio engine expansion.** Keep the research, implemented kernel and completed experiment evidence intact. New ScanPlan development belongs to its independent repository; do not add Studio features just to increase process coverage.
-2. **Consolidate agent-facing repository context.** Apply [the adaptive knowledge layout](REPOSITORY_KNOWLEDGE_LAYOUT.md) to one project at a time. A small README/AGENTS/current-status route should point to deeper project-specific SDLC and immutable evidence.
-3. **Preserve lessons already demonstrated by Studio reports and SDLCs.** Study practical engineering improvements and context handoff, not more gate-count benchmarks. No quantified performance claim from qualitative observations.
+## Current maintenance direction
 
-No product links, Stage 004 expansion, additional autonomous scanners or deployment work are authorized by these milestones.
+1. Keep README, agent entry, current status and relevant engineering guidance consistent. The November 29 update adds the missing GitHub operating details within the existing maintenance section.
+2. Use this guidance for authorized, bounded project changes; verify the actual target and keep outcomes candidate/environment-bound. Do not add Studio engine features merely to increase process coverage.
+3. Retain open integration and comparison limits. A controlled efficacy claim or complete lifecycle claim needs its own real evidence; qualitative examples and signatures alone do not establish either.
 
-## STUDIO-PILOT-002 update (2026-11-01)
-
-The first narrow change to the new greenfield ScanPlan program found and fixed a malformed-Unicode traceback, then passed **23/23 local tests** with a stable demo output. [Trial and evidence](../experiments/agent_b_scanplan/trials/STUDIO-PILOT-002/README.md). The previously reported 19 tests were the initial baseline. **Canonical Studio planner run, trusted-host execution and independently signed task acceptance remain NOT_RUN**; product integration and release stay NO-GO/HOLD. [The comparative study protocol](../experiments/agent_b_scanplan/trials/STUDIO-PILOT-002/COMPARISON_PROTOCOL.md) is pre-registered but not executed.
+Frozen checkpoints, original reports, negative findings and historical handoffs remain preserved. These priorities do not authorize new product links, Stage 004, autonomous scanners or deployment work.

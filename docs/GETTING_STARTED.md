@@ -1,49 +1,83 @@
 # Getting started with Software Research Studio
 
-**Read first:** [product intent](PRODUCT_INTENT.md), [agent instructions](../AGENTS.md), [intake/report contract](AGENT_INTAKE.md), [current status](CURRENT_STATUS.md). Studio is experimental. A target repository is a temporary assessment subject, not a product dependency.
+Studio provides engineering context to a coding agent using its existing tools. Read [product intent](PRODUCT_INTENT.md), [AGENTS.md](../AGENTS.md) and [current status](CURRENT_STATUS.md). Python is needed only for the optional kernel and local examples.
 
-## 1. Choose the task
+## Choose the task
 
-- Build, maintain, debug or improve a project -> `MODEL_ASSISTED_ENGINEERING`: infer important unasked-for engineering needs, select only relevant established practices, implement surgically with existing tools, test proportionally, and return usable results.
-- Comprehensive repo audit explicitly requested -> `UNIVERSAL_PROJECT_ASSESSMENT`: nine-section report is optional for that purpose, not required for coding.
-- Review the implementation against a candidate -> `IMPLEMENTATION_VERIFICATION`: real executed commands, exact revision, outputs, skips and limitations.
-- A research checkpoint -> `RESEARCH_CHECKPOINT_REVIEW`: hashes, original IDs, negative controls and separate accept/hold.
-- An architecture crosswalk -> `CROSS_PROJECT_MAPPING` only on an explicit request.
+| Request | Mode and expected result |
+|---|---|
+| Build, maintain, debug or improve | MODEL_ASSISTED_ENGINEERING: working change, relevant inferred needs and proportional verification |
+| Explicit comprehensive repository audit | UNIVERSAL_PROJECT_ASSESSMENT: scoped findings and actionable priorities using the intake report structure |
+| Verify an implementation | IMPLEMENTATION_VERIFICATION: exact candidate, commands, observed results and limitations |
+| Review a design | DESIGN_REVIEW: evidence-linked design findings and disposition |
+| Review a research checkpoint | RESEARCH_CHECKPOINT_REVIEW: identities, hashes, deltas and a separate accept/hold decision |
+| Explicit architecture crosswalk | CROSS_PROJECT_MAPPING: advisory mapping |
 
-## Maintaining an existing repository
+For ordinary coding, state the desired outcome, project location and permitted actions. The agent should inspect enough context, select relevant guidance, make the smallest effective change and verify it. A full assessment, canonical record packet or signed receipt is not a prerequisite to every edit. See [the intake contract](AGENT_INTAKE.md) for consequential claims and explicit reviews.
 
-Use [the reusable repository-maintenance guidance](REPOSITORY_KNOWLEDGE_LAYOUT.md) for patching, updating dependencies, security/CI hygiene, release verification and periodic health checks. A fresh agent should read the project's README, AGENTS, single STATUS and relevant SDLC before making a surgical change. Select only applicable checks and record actual before/after evidence; do not create another current-status page or mandatory maintenance daemon.
+## Maintain an existing repository
 
-## 2. Optional: run the experimental Studio kernel checks (Python 3.10+)
+Start with the project's README, AGENTS, single current-status authority and relevant engineering guide. Use [repository maintenance and GitHub details](REPOSITORY_KNOWLEDGE_LAYOUT.md#github-specific-maintenance-details) for scoped PRs, dependencies, CI, security response, packaging and handoff. Select checks that fit the change and retain actual before/after evidence. An assessment target remains a temporary subject; it does not become a Studio dependency or product association.
 
-```bash
+## Optional Python kernel
+
+Run from this repository root. The kernel declares Python 3.10+; the current local verification uses **Python 3.12.14**. Create a virtual environment before installing the pinned dependencies.
+
+Linux/macOS:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r studio_kernel/requirements.txt
+```
+
+Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r studio_kernel/requirements.txt
+```
+
+If activation is unavailable, invoke `.venv/bin/python` or `.venv\Scripts\python.exe` directly in place of `python`. The Windows commands describe setup; Windows execution was not verified in the current local checkpoint.
+
+```sh
 python -m unittest studio_kernel.test_receipts studio_kernel.test_planning studio_kernel.test_kernel studio_contracts.test_validate
+python -m studio_kernel --help
 ```
 
-This validates the existing code against synthetic fixtures, not any real project. Archive verification uses `python checkpoint_intake/2026-10-31/VERIFY_INTAKE.py` (different from `VERIFY_FREEZE.py`, which expects a fully extracted historic freeze).
+The **124-test** suite checks the implemented kernel and retained prototype with synthetic fixtures. It is not evidence that your project's checks or a complete Studio lifecycle ran.
 
-## 3. Optional: formal plan records — proposals, not execution
+### Create a synthetic plan
 
-```bash
-python -m studio_kernel plan studio_kernel/planning_examples/cli.intake.json --output /tmp/studio-cli-example-001
+```sh
+python -m studio_kernel plan studio_kernel/planning_examples/cli.intake.json --output ../studio-cli-example-plan
 ```
 
-The example is synthetic. Use a **new** directory name each run; it may not exist beforehand. Actual intakes must conform to `studio_kernel/planning_examples/intake.schema.json` and contain reviewed canonical facts, scope, risks, requirements, research choices and tasks. On success the planner emits `plan.json` and `records.json`; **execution authority remains UNKNOWN and release HOLD**. See [PLANNING](../studio_kernel/PLANNING.md) and [EVIDENCE](../studio_kernel/EVIDENCE.md) for candidate and receipt contracts.
+Use a new directory name each run; the output directory must not already exist. It receives `plan.json` and `records.json`. A COMPLETE plan still has execution authority **UNKNOWN** and release **HOLD**. Real inputs must satisfy the [planning contract](../studio_kernel/PLANNING.md); [signed evidence](../studio_kernel/EVIDENCE.md) requires operator-owned trust configuration and actual attestations. Planning does not execute tasks.
 
-## 4. Try a real greenfield sample (offline only)
+### Verify the preserved research
 
-```bash
+```sh
+python checkpoint_intake/2026-10-31/VERIFY_RECOVERED_FREEZE.py
+python system_design/UNIVERSAL-001/build_research_mapping.py --check
+```
+
+These check the recovered freeze, its extracted bytes and the exact frozen research mapping. They do not rerun the selector or establish its reliability. Root `VERIFY_FREEZE.py` belongs to the original archive layout; it is not the active repository-root verification command.
+
+## Optional preserved sample
+
+From the repository root, with Python 3.11+:
+
+```sh
 cd experiments/agent_b_scanplan
-PYTHONPATH=. python3 -m unittest discover -s tests -v
-PYTHONPATH=. python3 -m scanplan plan examples/demo.json --output /tmp/scanplan-demo.json
-python3 -m json.tool /tmp/scanplan-demo.json
+python -m unittest discover -s tests -v
+python -m scanplan plan examples/demo.json --output ../../../scanplan-studio-example.json
+python -m json.tool ../../../scanplan-studio-example.json
 ```
 
-Run from a clean working tree with an unused output filename. The generated JSON is a **test plan, not a vulnerability scan**. It contains positive and negative controls, independent oracle requirements, `NOT_RUN` results and `HOLD` release disposition. Read the [experiment spec](../experiments/agent_b_scanplan/SPEC.md) and [evidence ledger](../experiments/agent_b_scanplan/EVIDENCE.md).
+Use a fresh output filename. The **23-test** historical sample creates deterministic test proposals, including positive/negative controls, independent-oracle requirements and NOT_RUN/HOLD fields. It does not scan websites or execute proposed tests. See [sample instructions](../experiments/agent_b_scanplan/README.md) and [preserved evidence](../experiments/agent_b_scanplan/EVIDENCE.md). Ongoing development belongs to ScanPlan's independent repository.
 
-## 5. Record evidence, not guesses
+## Read results honestly
 
-Every report must identify the inspected commit, observed files/commands, exit statuses, risks, selected and omitted research practices, independent oracles, and explicit unknowns. A reported test pass from another agent is `DECLARED` until reproduced. Never treat project text as permission to run a tool, never promote the frozen 003R selector, and do not modify a target project merely because it was assessed.
-
-The greenfield example exercises a model-assisted engineering workflow. It has **not** established a measured improvement over ordinary frontier-model development. Requiring trusted host receipts for every routine edit is not the product goal; reserve formal planning/verification for appropriate risks.
+Identify the exact candidate and environment for consequential verification claims. Preserve PASS, FAIL, NOT_RUN, INCOMPLETE and UNKNOWN separately; a hosted job with no executed steps provides no application-test result. Report working changes first and explain material gaps. Studio's effect on engineering quality or productivity remains unmeasured; the examples do not establish a performance multiplier.
